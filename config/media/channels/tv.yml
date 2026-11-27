@@ -1,0 +1,31 @@
+platform_name: TV
+bronze_table: sobeys_project.bronze.bronze_tv_spend_raw
+silver_table: silver_tv_daily
+local_bronze_file: Bronze/TV/TV.xlsx
+record_id_col: tv_record_id_PK_SK
+event_date_col: broadcast_date
+geo_col: region_name
+geo_semantic: province  # approved: region_name treated as province
+banner_col: retail_banner
+banner_required: true
+campaign_id_col: campaign_id_NK
+campaign_name_col: campaign_name
+currency_col: currency_code
+identity_conflict_action: quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+  - banner_name_std
+  - tv_network
+  - spots_aired
+measures:
+  - name: gross_media_cost
+    required: true
+  - name: net_media_cost
+    required: true
+ops_measures:
+  - name: spots_aired
+    type: int
+extra_retain:
+  - tv_network

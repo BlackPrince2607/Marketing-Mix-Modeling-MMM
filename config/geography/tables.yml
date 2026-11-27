@@ -1,0 +1,27 @@
+# Geography UC table FQNs — SQL under sql/geography/ is the source of truth for transforms.
+# This file is documentation/constants only; it does not change Gold calculations.
+
+catalog: geo_data_databricks
+
+bronze:
+  raw_city: geo_data_databricks.bronze.raw_city
+  raw_population: geo_data_databricks.bronze.raw_population
+  raw_province: geo_data_databricks.bronze.raw_province
+  raw_zipcode: geo_data_databricks.bronze.raw_zipcode
+  raw_store_master: geo_data_databricks.bronze.raw_store_master
+
+silver:
+  silver_fsa_population: geo_data_databricks.silver.silver_fsa_population
+  silver_store_fsa_mapping: geo_data_databricks.silver.silver_store_fsa_mapping
+  silver_store_area_share: geo_data_databricks.silver.silver_store_area_share
+  silver_store_population_allocation: geo_data_databricks.silver.silver_store_population_allocation
+
+gold:
+  gold_store_population: geo_data_databricks.gold.gold_store_population
+
+sql_pipeline:
+  - sql/geography/01_bronze_ingestion.sql
+  - sql/geography/02_silver_transformation.sql
+  - sql/geography/03_gold_transformation.sql
+
+export_script: src/geography/export/gold_to_adls.py

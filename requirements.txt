@@ -1,0 +1,8 @@
+# Runtime (mirrors pyproject.toml dependencies)
+pandas>=2.0
+openpyxl>=3.1
+pyyaml>=6.0
+pyarrow>=14.0
+
+# Dev
+pytest>=8.0

@@ -1,0 +1,23 @@
+platform_name: Meta
+bronze_table: sobeys_project.bronze.bronze_meta_spend_raw
+silver_table: silver_meta_daily
+local_bronze_file: Bronze/Meta/Meta.xlsx
+record_id_col: meta_record_id_PK_SK
+event_date_col: spend_date
+geo_col: province_name
+geo_semantic: province
+banner_col: retail_banner
+banner_required: true
+campaign_id_col: campaign_id_NK
+campaign_name_col: campaign_name
+currency_col: currency_code
+identity_conflict_action: quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+  - banner_name_std
+measures:
+  - name: amount_spent
+    required: true
+extra_retain: []

@@ -1,0 +1,31 @@
+platform_name: Flyers
+bronze_table: sobeys_project.bronze.bronze_flyers_spend_raw
+silver_table: silver_flyers_daily
+local_bronze_file: Bronze/Flyers/Flyers.xlsx
+record_id_col: flyer_record_id_PK_SK
+event_date_col: distribution_date
+geo_col: province_name
+geo_semantic: province
+banner_col: retail_banner
+banner_required: true
+campaign_id_col: campaign_id_NK
+campaign_name_col: flyer_campaign_name
+currency_col: currency_code
+distribution_type_col: distribution_type
+identity_conflict_action: quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+  - banner_name_std
+  - distribution_type_std
+  - copies_distributed
+measures:
+  - name: distribution_cost
+    required: true
+  - name: printing_cost
+    required: true
+ops_measures:
+  - name: copies_distributed
+    type: int
+extra_retain: []

@@ -1,0 +1,52 @@
+# Authoritative reference sources. Paths use env vars — no machine-specific absolutes.
+# Set SOBEYS_DATA_ASSETS to the sibling assets folder (outside Git).
+# Set SOBEYS_CAMPAIGN_MASTER to the campaign master workbook path.
+# Do not fabricate replacements if a file is missing — fail the run.
+
+references:
+  province_alias:
+    name: province_alias
+    path: "${SOBEYS_DATA_ASSETS}/Reference_Data/Province_Alias_Map.xlsx"
+    sheet: Sheet1
+    mandatory: true
+    dirty_col: dirty_value
+    canonical_col: canonical_province_name
+
+  banner_alias:
+    name: banner_alias
+    path: "${SOBEYS_DATA_ASSETS}/Reference_Data/Banner_Alias_Map.xlsx"
+    sheet: Sheet1
+    mandatory: true
+    dirty_col: dirty_value
+    canonical_col: canonical_banner
+
+  campaign_alias:
+    name: campaign_alias
+    path: "${SOBEYS_DATA_ASSETS}/Reference_Data/Campaign_Alias_Map.xlsx"
+    sheet: Sheet1
+    mandatory: true
+    dirty_col: dirty_campaign_name
+    canonical_col: canonical_campaign_name
+    id_col: canonical_campaign_id
+
+  distribution_type_alias:
+    name: distribution_type_alias
+    path: "${SOBEYS_DATA_ASSETS}/Reference_Data/Distribution_Type_Alias_Map.xlsx"
+    sheet: Sheet1
+    mandatory: true
+    dirty_col: dirty_value
+    canonical_col: canonical_distribution_type
+
+  campaign_master:
+    name: campaign_master
+    path: "${SOBEYS_CAMPAIGN_MASTER}"
+    sheet: Campaign_Master
+    mandatory: true
+
+# Used when SOBEYS_USE_VOLUME_REFS=true on Databricks
+databricks_volume_overrides:
+  province_alias: "/Volumes/sobeys_project/silver/media_pipeline_assets/refs/Province_Alias_Map.xlsx"
+  banner_alias: "/Volumes/sobeys_project/silver/media_pipeline_assets/refs/Banner_Alias_Map.xlsx"
+  campaign_alias: "/Volumes/sobeys_project/silver/media_pipeline_assets/refs/Campaign_Alias_Map.xlsx"
+  distribution_type_alias: "/Volumes/sobeys_project/silver/media_pipeline_assets/refs/Distribution_Type_Alias_Map.xlsx"
+  campaign_master: "/Volumes/sobeys_project/silver/media_pipeline_assets/refs/Sobeys_MMM_Final_Campaign_Master.xlsx"

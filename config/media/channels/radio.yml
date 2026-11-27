@@ -1,0 +1,34 @@
+platform_name: Radio
+bronze_table: sobeys_project.bronze.bronze_radio_spend_raw
+silver_table: silver_radio_daily
+local_bronze_file: Bronze/Radio/Radio.xlsx
+record_id_col: radio_record_id_PK_SK
+event_date_col: broadcast_date
+geo_col: province_name
+geo_semantic: province
+banner_col: retail_banner
+banner_required: true
+campaign_id_col: campaign_id_NK
+campaign_name_col: campaign_name
+currency_col: currency_code
+identity_conflict_action: quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+  - banner_name_std
+  - radio_station
+  - ad_duration_seconds
+  - spots_aired
+measures:
+  - name: gross_media_cost
+    required: true
+  - name: net_media_cost
+    required: true
+ops_measures:
+  - name: spots_aired
+    type: int
+  - name: ad_duration_seconds
+    type: int
+extra_retain:
+  - radio_station

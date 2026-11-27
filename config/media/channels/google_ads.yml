@@ -1,0 +1,22 @@
+platform_name: Google Ads
+bronze_table: sobeys_project.bronze.bronze_google_ads_spend_raw
+silver_table: silver_google_ads_daily
+local_bronze_file: Bronze/Google_Ads/Google_Ads.xlsx
+record_id_col: google_ads_record_id_PK_SK
+event_date_col: report_date
+geo_col: region_name
+geo_semantic: province  # approved: region_name treated as province
+banner_col: null
+banner_required: false
+campaign_id_col: campaign_id_NK
+campaign_name_col: campaign_name
+currency_col: currency_code
+identity_conflict_action: warn  # warn | quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+measures:
+  - name: amount_spent
+    required: true
+extra_retain: []

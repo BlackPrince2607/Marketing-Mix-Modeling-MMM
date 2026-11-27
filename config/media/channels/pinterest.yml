@@ -1,0 +1,24 @@
+platform_name: Pinterest
+bronze_table: sobeys_project.bronze.bronze_pinterest_spend_raw
+silver_table: silver_pinterest_daily
+local_bronze_file: Bronze/Pinterest/Pinterest.xlsx
+record_id_col: pinterest_record_id_PK_SK
+event_date_col: spend_date
+geo_col: province_name
+geo_semantic: province
+banner_col: retail_banner
+banner_required: true
+campaign_id_col: campaign_id_NK
+campaign_name_col: pin_campaign_name
+currency_col: currency_code
+identity_conflict_action: quarantine
+identity_key:
+  - campaign_id_nk_std
+  - event_date
+  - province_name_std
+  - banner_name_std
+measures:
+  - name: pinterest_spend
+    required: true
+extra_retain:
+  - spend_date_raw

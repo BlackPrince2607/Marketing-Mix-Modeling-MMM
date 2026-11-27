@@ -1,0 +1,10 @@
+﻿Preserved at: 2026-11-27T20:19:44.5077683+05:30
+Backup path: D:\user\Documents\Sobeys_MMM_geo-data_BACKUP
+Remotes:
+origin	git@github.com:sanjay-2004-max/geo-data.git (fetch) origin	git@github.com:sanjay-2004-max/geo-data.git (push)
+
+Branches:
+* main bfce7b5 [origin/main] Final
+
+Recent commits:
+bfce7b5 Final 11f6d56 Delete notebooks/RULES d671717 Rules for the medallian layers bb12b31 feat(validation): add geography pipeline data quality checks 439f0a9 feat(export): add gold table export to ADLS Gen2

@@ -1,0 +1,28 @@
+# Shared Unity Catalog names — single source of truth (no flattened duplicates).
+
+engine_version: "0.1.0"
+config_version: "0.1.0"
+
+geography:
+  catalog: geo_data_databricks
+  bronze_schema: bronze
+  silver_schema: silver
+  gold_schema: gold
+  gold_store_population: geo_data_databricks.gold.gold_store_population
+
+media:
+  catalog: sobeys_project
+  bronze_schema: bronze
+  silver_schema: silver
+  gold_schema: gold
+  publish_mode: append_run_versioned
+  staging_table_prefix: "_stg_silver"
+  tables:
+    quarantine: silver_media_quarantine
+    quality_issues: silver_media_quality_issues
+    audit: silver_media_pipeline_audit
+    views:
+      daily_keys: v_silver_media_daily_keys
+      latest_runs: v_silver_latest_successful_runs
+  # Pending Gold business decision — Silver only flags duplicates
+  duplicate_survivor_policy: keep_all_flag_only

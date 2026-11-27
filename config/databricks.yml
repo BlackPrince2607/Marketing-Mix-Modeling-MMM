@@ -1,0 +1,7 @@
+# Local Databricks link for this project
+profile: sobeys
+host: https://adb-7405617887559916.16.azuredatabricks.net
+catalog: sobeys_project
+bronze_schema: bronze
+silver_schema: silver
+geo_catalog: geo_data_databricks

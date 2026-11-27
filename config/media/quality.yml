@@ -1,0 +1,154 @@
+# Severity: info | warning | high
+# Disposition impact: none | warning | quarantine
+# gold_eligible_override: null | false
+
+duplicate_survivor_policy: keep_all_flag_only  # PENDING business approval for Gold collapse
+
+fiscal_windows:
+  FY2024: { start: "2023-05-07", end: "2024-05-04" }
+  FY2025: { start: "2024-05-05", end: "2025-05-03" }
+
+spend_spike_abs_threshold: 100000  # engineering heuristic for warning only
+
+rules:
+  DATE_AMBIGUOUS_SLASH:
+    severity: high
+    disposition: quarantine
+  DATE_UNPARSEABLE:
+    severity: high
+    disposition: quarantine
+  DATE_FORMAT_RECOVERED:
+    severity: warning
+    disposition: warning
+  DATE_OUTSIDE_FY_WINDOW:
+    severity: warning
+    disposition: warning
+  GEO_ALIAS_RESOLVED:
+    severity: warning
+    disposition: warning
+  GEO_UNRESOLVED:
+    severity: high
+    disposition: quarantine
+  BANNER_ALIAS_RESOLVED:
+    severity: warning
+    disposition: warning
+  BANNER_UNRESOLVED:
+    severity: high
+    disposition: quarantine
+  BANNER_MISSING_ALLOWED:
+    severity: warning
+    disposition: warning
+  CAMPAIGN_ID_NORMALIZED:
+    severity: warning
+    disposition: warning
+  CAMPAIGN_ID_NAME_MISMATCH:
+    severity: warning
+    disposition: warning
+  CAMPAIGN_UNKNOWN:
+    severity: high
+    disposition: quarantine
+  MEASURE_MISSING:
+    severity: high
+    disposition: quarantine
+  MEASURE_UNPARSEABLE:
+    severity: high
+    disposition: quarantine
+  MONEY_FORMAT_RECOVERED:
+    severity: warning
+    disposition: warning
+  NEGATIVE_SPEND:
+    severity: warning
+    disposition: warning
+  SPEND_SPIKE:
+    severity: warning
+    disposition: warning
+  GROSS_LT_NET:
+    severity: warning
+    disposition: warning
+  INVALID_COPIES_NEGATIVE:
+    severity: high
+    disposition: quarantine
+  INVALID_COPIES_EXTREME:
+    severity: warning
+    disposition: warning
+  AD_DURATION_NEGATIVE:
+    severity: high
+    disposition: quarantine
+  AD_DURATION_ZERO:
+    severity: warning
+    disposition: warning
+  SPOTS_NON_POSITIVE:
+    severity: high
+    disposition: quarantine
+  SPOTS_OUTLIER:
+    severity: warning
+    disposition: warning
+  EXACT_DUPLICATE:
+    severity: warning
+    disposition: warning
+  SAME_KEY_DUPLICATE:
+    severity: warning
+    disposition: warning
+  CONFLICTING_DUPLICATE:
+    severity: high
+    disposition: quarantine
+  POSSIBLE_IDENTITY_COLLISION:
+    severity: warning
+    disposition: warning
+
+province_quarantine_values:
+  - unknown province
+  - invalid province
+  - atlantica
+  - canada
+  - national
+  - atlantic
+  - maritimes
+  - prairies
+  - xx
+  - ""
+  - nan
+  - none
+
+banner_quarantine_values:
+  - unknown banner
+  - unknown grocery banner
+  - invalid banner
+  - xyz grocery
+  - empire stores
+  - empire retail
+  - other
+  - retail store
+  - freshmart
+  - iga canada - unknown
+  - tbd - banner
+  - banner tbd
+  - sobeys capital
+  - ""
+  - nan
+  - none
+
+canonical_provinces:
+  - Alberta
+  - British Columbia
+  - Manitoba
+  - New Brunswick
+  - Newfoundland and Labrador
+  - Nova Scotia
+  - Northwest Territories
+  - Nunavut
+  - Ontario
+  - Prince Edward Island
+  - Quebec
+  - Saskatchewan
+  - Yukon
+
+canonical_banners:
+  - Sobeys
+  - Safeway
+  - FreshCo
+  - Foodland
+  - IGA
+  - IGA Extra
+  - Thrifty Foods
+  - Farm Boy
